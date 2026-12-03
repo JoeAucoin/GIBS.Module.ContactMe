@@ -1,6 +1,7 @@
 using GIBS.Module.ContactMe.Models;
 using GIBS.Module.ContactMe.Repository;
 using GIBS.Module.ContactMe.Services;
+using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.AspNetCore.Http;
