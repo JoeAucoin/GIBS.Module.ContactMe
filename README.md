@@ -62,6 +62,12 @@ This module targets **.NET 11** and Oqtane 11.0.0.
 - Restore and rebuild to refresh package assets when upgrading from an earlier SDK.
 - A Release build creates the module package in `Package` and copies it to the framework's `Oqtane.Server\Packages` directory.
 
+### Email troubleshooting after an upgrade
+
+The .NET 11 module is built against the MailKit 5 API used by Oqtane 11. An older ContactMe server assembly built against MailKit 4 can fail with `MissingMethodException` for `MailTransport.SendAsync` after the host is upgraded. Rebuild and install the matching .NET 11 ContactMe package, restart the application, and verify that the deployed ContactMe server assembly was replaced. Do not replace the host's MailKit or MimeKit assemblies independently of Oqtane.
+
+A submission is saved before the notification email is sent. If sending fails, check the submissions list before retrying to avoid duplicate entries. After deployment, submit a test form and verify that the notification arrives.
+
 ---
 
 ## License

@@ -245,7 +245,7 @@ namespace GIBS.Module.ContactMe.Services
                 await client.AuthenticateAsync(smtpUserName, smtpPassword);
             }
 
-            await client.SendAsync(message);
+            await client.SendAsync(new SendRequest(message));
             await client.DisconnectAsync(true);
         }
 
